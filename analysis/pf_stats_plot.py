@@ -57,7 +57,7 @@ def run_benchmark(binary, policy, read_w, write_w, buffers, pages, operations):
 
 def main():
     repo_root = Path(__file__).resolve().parents[1]
-    tools_dir = repo_root / "toydb" / "tools"
+    tools_dir = repo_root / "titandb" / "tools"
     results_dir = repo_root / "results"
     results_dir.mkdir(exist_ok=True)
 
@@ -65,7 +65,7 @@ def main():
     binary = tools_dir / binary_name
     if not binary.exists():
         raise SystemExit(
-            f"Benchmark binary {binary} not found. Build toydb/tools first."
+            f"Benchmark binary {binary} not found. Build titandb/tools first."
         )
 
     all_rows = []

@@ -1,8 +1,8 @@
-# ToyDB Database System - PF/AM Layer Extensions
+# TitanDB Database System - PF/AM Layer Extensions
 
 ## Project Overview
 
-This project extends the ToyDB database system's Paged File (PF) and Access Method (AM) layers to implement advanced buffer management, slotted-page storage, and index construction benchmarking capabilities. The implementation fulfills all requirements for the Database Systems assignment.
+This project extends the TitanDB database system's Paged File (PF) and Access Method (AM) layers to implement advanced buffer management, slotted-page storage, and index construction benchmarking capabilities. The implementation fulfills all requirements for the Database Systems assignment.
 
 ## Table of Contents
 
@@ -43,11 +43,11 @@ This project extends the ToyDB database system's Paged File (PF) and Access Meth
 - Created `analysis/pf_stats_plot.py` to generate performance graphs
 
 **Key Files:**
-- `toydb/pflayer/pf_stats.h` - Statistics structure and API
-- `toydb/pflayer/pf_stats.c` - Statistics implementation
-- `toydb/pflayer/buf.c` - Buffer manager with LRU/MRU support
-- `toydb/pflayer/pf.c` - PF layer interface with new functions
-- `toydb/tools/pf_benchmark.c` - Benchmarking tool
+- `titandb/pflayer/pf_stats.h` - Statistics structure and API
+- `titandb/pflayer/pf_stats.c` - Statistics implementation
+- `titandb/pflayer/buf.c` - Buffer manager with LRU/MRU support
+- `titandb/pflayer/pf.c` - PF layer interface with new functions
+- `titandb/tools/pf_benchmark.c` - Benchmarking tool
 - `analysis` - Plotting scripts
 
 ### Objective 2: Slotted-Page Structure for Variable-Length Records
@@ -72,9 +72,9 @@ This project extends the ToyDB database system's Paged File (PF) and Access Meth
 - Generates CSV with utilization metrics for different record lengths
 
 **Key Files:**
-- `toydb/tools/slot_page.h` - Slotted-page API
-- `toydb/tools/slot_page.c` - Slotted-page implementation
-- `toydb/tools/student_store.c` - Student data management tool
+- `titandb/tools/slot_page.h` - Slotted-page API
+- `titandb/tools/slot_page.c` - Slotted-page implementation
+- `titandb/tools/student_store.c` - Student data management tool
 
 ### Objective 3: AM Layer Index Construction Evaluation
 
@@ -97,8 +97,8 @@ This project extends the ToyDB database system's Paged File (PF) and Access Meth
 - Fixed `GetLeftPageNum()` in `amscan.c` to properly handle page fixing/unfixing
 
 **Key Files:**
-- `toydb/tools/index_benchmark.c` - Index construction benchmark tool
-- `toydb/amlayer/amscan.c` - Fixed scan implementation with proper page management
+- `titandb/tools/index_benchmark.c` - Index construction benchmark tool
+- `titandb/amlayer/amscan.c` - Fixed scan implementation with proper page management
 
 ---
 
@@ -122,7 +122,7 @@ Project/
 │   ├── index_metrics_plot.py   # Script to generate index metrics plots
 │   ├── space_metrics_plot.py   # Script to generate space metrics plots
 │   └── generate_all_plots.py   # Master script to generate all plots
-└── toydb/
+└── titandb/
     ├── pflayer/                # Paged File Layer
     │   ├── pf.h                # PF layer interface
     │   ├── pf.c                # PF layer implementation
@@ -175,7 +175,7 @@ pip install matplotlib
 #### 2. Build PF Layer
 
 ```bash
-cd toydb/pflayer
+cd titandb/pflayer
 make clean    # Optional: clean previous builds
 make
 ```
@@ -251,7 +251,7 @@ This will:
 #### Manual PF Benchmark
 
 ```bash
-cd toydb/tools
+cd titandb/tools
 ./pf_benchmark --mix 8:2 --policy lru --buffers 64 --pages 400 --ops 12000
 ```
 
@@ -265,7 +265,7 @@ cd toydb/tools
 ### 2. Slotted-Page Student Storage
 
 ```bash
-cd toydb/tools
+cd titandb/tools
 ./student_store --data ../../student.txt \
                 --out student.slotted \
                 --buffers 80 \
@@ -291,7 +291,7 @@ cd toydb/tools
 ### 3. Index Construction Benchmark
 
 ```bash
-cd toydb/tools
+cd titandb/tools
 ./index_benchmark --data ../../student.txt \
                   --rel-base student_roll \
                   --metrics ../../results/index_metrics.csv \
@@ -359,7 +359,7 @@ Generates: `results/space_metrics.png` and `results/space_metrics_percent.png`
 
 ```bash
 # From project root
-cd toydb/pflayer && make
+cd titandb/pflayer && make
 cd ../amlayer && make
 cd ../tools && make
 
@@ -403,9 +403,9 @@ ls -lh ../results/*.png
 - Integrated statistics collection throughout buffer manager
 
 **Files Modified:**
-- `toydb/pflayer/pf_stats.h` (new file)
-- `toydb/pflayer/pf_stats.c` (new file)
-- `toydb/pflayer/Makefile` - Added `pf_stats.o` to build
+- `titandb/pflayer/pf_stats.h` (new file)
+- `titandb/pflayer/pf_stats.c` (new file)
+- `titandb/pflayer/Makefile` - Added `pf_stats.o` to build
 
 #### 2. Buffer Replacement Policies (`buf.c`, `pf.c`)
 
@@ -422,10 +422,10 @@ ls -lh ../results/*.png
 - Added policy field to `PFftab_ele` structure in `pftypes.h`
 
 **Files Modified:**
-- `toydb/pflayer/buf.c` - Buffer manager with LRU/MRU support
-- `toydb/pflayer/pf.c` - PF interface functions
-- `toydb/pflayer/pf.h` - New API functions
-- `toydb/pflayer/pftypes.h` - Added policy field
+- `titandb/pflayer/buf.c` - Buffer manager with LRU/MRU support
+- `titandb/pflayer/pf.c` - PF interface functions
+- `titandb/pflayer/pf.h` - New API functions
+- `titandb/pflayer/pftypes.h` - Added policy field
 
 #### 3. PF Layer API Extensions (`pf.c`, `pf.h`)
 
@@ -442,8 +442,8 @@ ls -lh ../results/*.png
 - Modified all page access functions to pass policy to buffer manager
 
 **Files Modified:**
-- `toydb/pflayer/pf.c` - Implementation of new functions
-- `toydb/pflayer/pf.h` - Function declarations
+- `titandb/pflayer/pf.c` - Implementation of new functions
+- `titandb/pflayer/pf.h` - Function declarations
 
 #### 4. Physical I/O Counting (`buf.c`, `pf.c`)
 
@@ -456,8 +456,8 @@ ls -lh ../results/*.png
 - Updated `PFbufGet()` to increment `inputCount` when reading pages from disk
 
 **Files Modified:**
-- `toydb/pflayer/pf.c` - Physical I/O counting in read/write functions
-- `toydb/pflayer/buf.c` - Input/output counting in buffer operations
+- `titandb/pflayer/pf.c` - Physical I/O counting in read/write functions
+- `titandb/pflayer/buf.c` - Input/output counting in buffer operations
 
 #### 5. Code Modernization
 
@@ -472,13 +472,13 @@ ls -lh ../results/*.png
 - Fixed pointer format specifiers (`%d` → `%p` for pointers)
 
 **Files Modified:**
-- `toydb/pflayer/buf.c`
-- `toydb/pflayer/hash.c`
-- `toydb/pflayer/pf.c`
-- `toydb/amlayer/am.h`
-- `toydb/amlayer/am.c`
-- `toydb/amlayer/amsearch.c`
-- `toydb/amlayer/amscan.c`
+- `titandb/pflayer/buf.c`
+- `titandb/pflayer/hash.c`
+- `titandb/pflayer/pf.c`
+- `titandb/amlayer/am.h`
+- `titandb/amlayer/am.c`
+- `titandb/amlayer/amsearch.c`
+- `titandb/amlayer/amscan.c`
 
 ### AM Layer Changes
 
@@ -497,7 +497,7 @@ ls -lh ../results/*.png
 - Added explicit return types to all functions
 
 **Files Modified:**
-- `toydb/amlayer/amscan.c` - Fixed scan implementation
+- `titandb/amlayer/amscan.c` - Fixed scan implementation
 
 #### 2. AM Layer Compilation Fixes
 
@@ -509,9 +509,9 @@ ls -lh ../results/*.png
 - Fixed implicit function declarations
 
 **Files Modified:**
-- `toydb/amlayer/makefile` - Added `-m64` flag
-- `toydb/amlayer/am.c` - Added includes
-- `toydb/amlayer/amsearch.c` - Added includes
+- `titandb/amlayer/makefile` - Added `-m64` flag
+- `titandb/amlayer/am.c` - Added includes
+- `titandb/amlayer/amsearch.c` - Added includes
 
 ### New Tools
 
@@ -739,19 +739,19 @@ All results are written to the `results/` directory:
 
 1. **Test PF Layer:**
    ```bash
-   cd toydb/tools
+   cd titandb/tools
    ./pf_benchmark --mix 5:5 --policy lru --buffers 40 --pages 100 --ops 1000
    ```
 
 2. **Test Slotted-Page:**
    ```bash
-   cd toydb/tools
+   cd titandb/tools
    ./student_store --data ../../student.txt --out test.slotted --metrics test.csv
    ```
 
 3. **Test Index Construction:**
    ```bash
-   cd toydb/tools
+   cd titandb/tools
    ./index_benchmark --data ../../student.txt --rel-base test --buffers 40 --queries 10
    ```
 
@@ -759,7 +759,7 @@ All results are written to the `results/` directory:
 
 - Check that all three executables run without errors
 - Verify that CSV files are generated in `results/` directory
-- Check that index files are created (`.0` files in `toydb/tools/`)
+- Check that index files are created (`.0` files in `titandb/tools/`)
 - Verify that graphs are generated (PNG files in `results/`)
 
 ---
@@ -794,11 +794,11 @@ All results are written to the `results/` directory:
 **"AM_OpenIndexScan failed"**
 - Ensure index files were created successfully
 - Check that `student.txt` is accessible
-- Rebuild AM layer: `cd toydb/amlayer && make clean && make`
+- Rebuild AM layer: `cd titandb/amlayer && make clean && make`
 
 **"fopen dataset: No such file or directory"**
 - Ensure `student.txt` is at project root
-- Use correct relative path: `../../student.txt` from `toydb/tools/`
+- Use correct relative path: `../../student.txt` from `titandb/tools/`
 
 **Compilation errors**
 - Ensure all dependencies are installed
@@ -821,10 +821,10 @@ All key functions include:
 - Error handling information
 
 Key files with extensive comments:
-- `toydb/pflayer/pf_stats.c` - Statistics implementation
-- `toydb/pflayer/buf.c` - Buffer manager with LRU/MRU
-- `toydb/tools/slot_page.c` - Slotted-page implementation
-- `toydb/tools/index_benchmark.c` - Index benchmark tool
+- `titandb/pflayer/pf_stats.c` - Statistics implementation
+- `titandb/pflayer/buf.c` - Buffer manager with LRU/MRU
+- `titandb/tools/slot_page.c` - Slotted-page implementation
+- `titandb/tools/index_benchmark.c` - Index benchmark tool
 
 ---
 
